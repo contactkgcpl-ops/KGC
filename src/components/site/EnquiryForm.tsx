@@ -18,7 +18,7 @@ const field =
   "w-full border border-input bg-card px-4 py-3 text-[15px] text-foreground outline-none transition-colors placeholder:text-muted-foreground/70 focus:border-primary";
 
 export function EnquiryForm({ defaultInterest }: { defaultInterest?: "Industrial Consulting" | "Engineering Solutions" }) {
-  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [errors, setErrors] = useState<Partial<Record<keyof z.infer<typeof schema>, string>>>({});
   const [sent, setSent] = useState(false);
 
   function onSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -82,7 +82,7 @@ export function EnquiryForm({ defaultInterest }: { defaultInterest?: "Industrial
   );
 }
 
-function F({ label, name, err, children }: { label: string; name: string; err?: string; children: React.ReactNode }) {
+function F({ label, name, err, children }: { label: string; name: string; err?: string | undefined; children: React.ReactNode }) {
   return (
     <label className="flex flex-col gap-2" htmlFor={name}>
       <span className="tech text-xs font-medium uppercase tracking-[0.12em] text-steel">{label}</span>

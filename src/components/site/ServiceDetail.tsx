@@ -73,9 +73,9 @@ export function ServiceDetail({ s }: { s: Service }) {
       <section id="offer" className="scroll-mt-32 bg-card py-24">
         <div className="container-x">
           <SectionHeading eyebrow="What we offer" title="Scope of work." />
-          <div className="mt-14 grid gap-px bg-border sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-14 grid border-t border-l border-border sm:grid-cols-2 lg:grid-cols-3">
             {s.offer.map((o, i) => (
-              <div key={o} className="bg-card p-7">
+              <div key={o} className="border-r border-b border-border bg-card p-7">
                 <span className="tech text-xs text-primary">{String(i + 1).padStart(2, "0")}</span>
                 <p className="mt-3 font-display text-lg font-semibold text-navy">{o}</p>
               </div>

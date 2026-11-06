@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Gauge, Cog, Cpu, ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { consultingServices, engineeringServices, images, industries, insights } from "@/data/services";
-import { CTASection, Reveal, SectionHeading } from "@/components/site/primitives";
+import { Reveal, SectionHeading } from "@/components/site/primitives";
 import { ProcessTimeline } from "@/components/site/ProcessTimeline";
 import { EnquiryForm } from "@/components/site/EnquiryForm";
 

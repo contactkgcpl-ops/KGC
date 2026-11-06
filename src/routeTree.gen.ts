@@ -10,33 +10,158 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as IndustriesRouteImport } from './routes/industries'
+import { Route as InsightsRouteImport } from './routes/insights'
+import { Route as MethodologyRouteImport } from './routes/methodology'
+import { Route as EngineeringSolutionsIndexRouteImport } from './routes/engineering-solutions.index'
+import { Route as EngineeringSolutionsSlugRouteImport } from './routes/engineering-solutions.$slug'
+import { Route as IndustrialConsultingIndexRouteImport } from './routes/industrial-consulting.index'
+import { Route as IndustrialConsultingSlugRouteImport } from './routes/industrial-consulting.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const IndustriesRoute = IndustriesRouteImport.update({
+  id: '/industries',
+  path: '/industries',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InsightsRoute = InsightsRouteImport.update({
+  id: '/insights',
+  path: '/insights',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MethodologyRoute = MethodologyRouteImport.update({
+  id: '/methodology',
+  path: '/methodology',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EngineeringSolutionsIndexRoute =
+  EngineeringSolutionsIndexRouteImport.update({
+    id: '/engineering-solutions/',
+    path: '/engineering-solutions/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const EngineeringSolutionsSlugRoute =
+  EngineeringSolutionsSlugRouteImport.update({
+    id: '/engineering-solutions/$slug',
+    path: '/engineering-solutions/$slug',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const IndustrialConsultingIndexRoute =
+  IndustrialConsultingIndexRouteImport.update({
+    id: '/industrial-consulting/',
+    path: '/industrial-consulting/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const IndustrialConsultingSlugRoute =
+  IndustrialConsultingSlugRouteImport.update({
+    id: '/industrial-consulting/$slug',
+    path: '/industrial-consulting/$slug',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/contact': typeof ContactRoute
+  '/industries': typeof IndustriesRoute
+  '/insights': typeof InsightsRoute
+  '/methodology': typeof MethodologyRoute
+  '/engineering-solutions/$slug': typeof EngineeringSolutionsSlugRoute
+  '/industrial-consulting/$slug': typeof IndustrialConsultingSlugRoute
+  '/engineering-solutions/': typeof EngineeringSolutionsIndexRoute
+  '/industrial-consulting/': typeof IndustrialConsultingIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/contact': typeof ContactRoute
+  '/industries': typeof IndustriesRoute
+  '/insights': typeof InsightsRoute
+  '/methodology': typeof MethodologyRoute
+  '/engineering-solutions/$slug': typeof EngineeringSolutionsSlugRoute
+  '/industrial-consulting/$slug': typeof IndustrialConsultingSlugRoute
+  '/engineering-solutions': typeof EngineeringSolutionsIndexRoute
+  '/industrial-consulting': typeof IndustrialConsultingIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/contact': typeof ContactRoute
+  '/industries': typeof IndustriesRoute
+  '/insights': typeof InsightsRoute
+  '/methodology': typeof MethodologyRoute
+  '/engineering-solutions/$slug': typeof EngineeringSolutionsSlugRoute
+  '/industrial-consulting/$slug': typeof IndustrialConsultingSlugRoute
+  '/engineering-solutions/': typeof EngineeringSolutionsIndexRoute
+  '/industrial-consulting/': typeof IndustrialConsultingIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/contact'
+    | '/industries'
+    | '/insights'
+    | '/methodology'
+    | '/engineering-solutions/$slug'
+    | '/industrial-consulting/$slug'
+    | '/engineering-solutions/'
+    | '/industrial-consulting/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/about'
+    | '/contact'
+    | '/industries'
+    | '/insights'
+    | '/methodology'
+    | '/engineering-solutions/$slug'
+    | '/industrial-consulting/$slug'
+    | '/engineering-solutions'
+    | '/industrial-consulting'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/contact'
+    | '/industries'
+    | '/insights'
+    | '/methodology'
+    | '/engineering-solutions/$slug'
+    | '/industrial-consulting/$slug'
+    | '/engineering-solutions/'
+    | '/industrial-consulting/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
+  ContactRoute: typeof ContactRoute
+  IndustriesRoute: typeof IndustriesRoute
+  InsightsRoute: typeof InsightsRoute
+  MethodologyRoute: typeof MethodologyRoute
+  EngineeringSolutionsSlugRoute: typeof EngineeringSolutionsSlugRoute
+  IndustrialConsultingSlugRoute: typeof IndustrialConsultingSlugRoute
+  EngineeringSolutionsIndexRoute: typeof EngineeringSolutionsIndexRoute
+  IndustrialConsultingIndexRoute: typeof IndustrialConsultingIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +173,83 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/industries': {
+      id: '/industries'
+      path: '/industries'
+      fullPath: '/industries'
+      preLoaderRoute: typeof IndustriesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/insights': {
+      id: '/insights'
+      path: '/insights'
+      fullPath: '/insights'
+      preLoaderRoute: typeof InsightsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/methodology': {
+      id: '/methodology'
+      path: '/methodology'
+      fullPath: '/methodology'
+      preLoaderRoute: typeof MethodologyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/engineering-solutions/': {
+      id: '/engineering-solutions/'
+      path: '/engineering-solutions'
+      fullPath: '/engineering-solutions/'
+      preLoaderRoute: typeof EngineeringSolutionsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/engineering-solutions/$slug': {
+      id: '/engineering-solutions/$slug'
+      path: '/engineering-solutions/$slug'
+      fullPath: '/engineering-solutions/$slug'
+      preLoaderRoute: typeof EngineeringSolutionsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/industrial-consulting/': {
+      id: '/industrial-consulting/'
+      path: '/industrial-consulting'
+      fullPath: '/industrial-consulting/'
+      preLoaderRoute: typeof IndustrialConsultingIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/industrial-consulting/$slug': {
+      id: '/industrial-consulting/$slug'
+      path: '/industrial-consulting/$slug'
+      fullPath: '/industrial-consulting/$slug'
+      preLoaderRoute: typeof IndustrialConsultingSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
+  ContactRoute: ContactRoute,
+  IndustriesRoute: IndustriesRoute,
+  InsightsRoute: InsightsRoute,
+  MethodologyRoute: MethodologyRoute,
+  EngineeringSolutionsSlugRoute: EngineeringSolutionsSlugRoute,
+  IndustrialConsultingSlugRoute: IndustrialConsultingSlugRoute,
+  EngineeringSolutionsIndexRoute: EngineeringSolutionsIndexRoute,
+  IndustrialConsultingIndexRoute: IndustrialConsultingIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -45,8 +45,8 @@ export function Header() {
             <Link
               key={n.to}
               to={n.to}
-              className="relative text-[13.5px] font-medium text-on-dark-muted transition-colors hover:text-on-dark data-[status=active]:text-on-dark"
-              activeProps={{ "data-status": "active" } as never}
+              className="relative text-[13.5px] font-medium text-on-dark-muted transition-colors hover:text-on-dark"
+              activeProps={{ className: "!text-on-dark" }}
             >
               {n.label}
             </Link>

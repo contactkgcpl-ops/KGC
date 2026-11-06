@@ -3,7 +3,7 @@ import { methodology } from "@/data/services";
 
 export function ProcessTimeline() {
   const [active, setActive] = useState(0);
-  const step = methodology[active];
+  const step = methodology[active]!;
   return (
     <div>
       <div className="relative grid grid-cols-1 gap-2 sm:grid-cols-5" role="tablist" aria-label="Methodology stages">

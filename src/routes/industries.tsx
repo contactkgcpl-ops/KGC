@@ -17,7 +17,7 @@ export const Route = createFileRoute("/industries")({
 
 function Page() {
   const [active, setActive] = useState(0);
-  const ind = industries[active];
+  const ind = industries[active]!;
   return (
     <>
       <PageHero eyebrow="Industries" title="Sector depth across manufacturing." text="Every industry has its own constraints. We bring cross-sector perspective with sector-specific understanding." image={images.engineeringImg} />

@@ -15,7 +15,7 @@ export const Route = createFileRoute("/insights")({
 });
 
 function Page() {
-  const [lead, ...rest] = insights;
+  const lead = insights[0]!; const rest = insights.slice(1);
   return (
     <>
       <PageHero eyebrow="Insights" title="Perspectives for plant leaders." text="Practical thinking on operations, engineering and the future of manufacturing. Sample articles for prototype review." />

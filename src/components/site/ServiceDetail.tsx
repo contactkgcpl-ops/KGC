@@ -11,7 +11,7 @@ export function ServiceDetail({ s }: { s: Service }) {
   const list = isC ? consultingServices : engineeringServices;
   const divLabel = isC ? "Industrial Consulting" : "Engineering Solutions";
   const idx = list.findIndex((x) => x.slug === s.slug);
-  const next = list[(idx + 1) % list.length];
+  const next = list[(idx + 1) % list.length]!;
   const nextLink = isC
     ? ({ to: "/industrial-consulting/$slug", params: { slug: next.slug } } as const)
     : ({ to: "/engineering-solutions/$slug", params: { slug: next.slug } } as const);

@@ -81,9 +81,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "KGC — Integrated Industrial Consulting & Engineering" },
-      { name: "description", content: "KGC helps manufacturers improve operations and build stronger facilities through industrial consulting and engineering." },
-      { name: "author", content: "KGC" },
+      { title: "Er. Keval Gandhi — Food Industry Consultant" },
+      { name: "description", content: "Er. Keval Gandhi — food industry consultant for manufacturing processes, cost control and plant planning." },
+      { name: "author", content: "Er. Keval Gandhi" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

@@ -44,8 +44,8 @@ export function SectionHeading({
 }) {
   return (
     <div className={`max-w-3xl ${className}`}>
-      <div className="eyebrow flex items-center gap-3">
-        <span className="h-px w-8 bg-primary" />
+      <div className={`eyebrow flex items-center gap-3 ${dark ? "on-dark-eyebrow" : ""}`}>
+        <span className="h-px w-8 bg-current" />
         {eyebrow}
       </div>
       <h2
@@ -63,14 +63,13 @@ export function PageHero({ eyebrow, title, text, image }: { eyebrow: string; tit
     <section className="relative overflow-hidden bg-navy">
       {image && (
         <>
-          <img src={image} alt="" className="absolute inset-0 h-full w-full object-cover opacity-30" />
-          <div className="absolute inset-0 bg-gradient-to-r from-navy via-navy/90 to-navy/40" />
+          <img src={image} alt="" className="absolute inset-0 h-full w-full object-cover opacity-25" />
+          <div className="absolute inset-0 bg-gradient-to-r from-navy via-navy/90 to-navy/50" />
         </>
       )}
-      <div className="blueprint absolute inset-0" />
       <div className="container-x relative py-24 md:py-32">
-        <div className="eyebrow flex items-center gap-3">
-          <span className="h-px w-8 bg-primary" />
+        <div className="eyebrow on-dark-eyebrow flex items-center gap-3">
+          <span className="h-px w-8 bg-current" />
           {eyebrow}
         </div>
         <h1 className="mt-6 max-w-4xl text-4xl font-extrabold leading-[1.04] text-on-dark md:text-6xl">{title}</h1>
@@ -81,18 +80,16 @@ export function PageHero({ eyebrow, title, text, image }: { eyebrow: string; tit
 }
 
 export function CTASection({
-  title = "Let's Discuss Your Next Industrial Project.",
-  text = "Share your operational challenge or engineering requirement. Our team will respond with a clear next step.",
+  title = "Let's Discuss Your Manufacturing Challenges.",
+  text = "Whether you are evaluating a new manufacturing project, looking to improve production efficiency or seeking better control over manufacturing costs, let's discuss your requirements.",
 }: {
   title?: string;
   text?: string;
 }) {
   return (
-    <section className="bg-offwhite py-20">
+    <section className="bg-background py-20">
       <div className="container-x">
-        <div className="relative overflow-hidden bg-steel px-8 py-14 md:px-16 md:py-20">
-          <div className="blueprint absolute inset-0" />
-          <div className="absolute top-0 left-0 h-1 w-32 bg-primary" />
+        <div className="relative overflow-hidden bg-navy px-8 py-14 md:px-16 md:py-20">
           <div className="relative flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-end">
             <div className="max-w-2xl">
               <h2 className="text-3xl font-bold leading-tight text-on-dark md:text-4xl">{title}</h2>
@@ -101,11 +98,11 @@ export function CTASection({
             <div className="flex flex-wrap gap-3">
               <Button asChild size="lg">
                 <Link to="/contact">
-                  Discuss Your Project <ArrowRight />
+                  Connect with Keval Gandhi <ArrowRight />
                 </Link>
               </Button>
               <Button asChild size="lg" variant="outline-dark">
-                <Link to="/methodology">Our Methodology</Link>
+                <Link to="/approach">My Approach</Link>
               </Button>
             </div>
           </div>

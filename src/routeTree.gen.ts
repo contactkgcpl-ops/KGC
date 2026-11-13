@@ -11,14 +11,16 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as ApproachRouteImport } from './routes/approach'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as IndustriesRouteImport } from './routes/industries'
 import { Route as InsightsRouteImport } from './routes/insights'
 import { Route as MethodologyRouteImport } from './routes/methodology'
-import { Route as EngineeringSolutionsIndexRouteImport } from './routes/engineering-solutions.index'
-import { Route as EngineeringSolutionsSlugRouteImport } from './routes/engineering-solutions.$slug'
-import { Route as IndustrialConsultingIndexRouteImport } from './routes/industrial-consulting.index'
-import { Route as IndustrialConsultingSlugRouteImport } from './routes/industrial-consulting.$slug'
+import { Route as SpiceSigmaRouteImport } from './routes/spice-sigma'
+import { Route as EngineeringSolutionsSplatRouteImport } from './routes/engineering-solutions.$'
+import { Route as ExpertiseIndexRouteImport } from './routes/expertise.index'
+import { Route as ExpertiseSlugRouteImport } from './routes/expertise.$slug'
+import { Route as IndustrialConsultingSplatRouteImport } from './routes/industrial-consulting.$'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -28,6 +30,11 @@ const IndexRoute = IndexRouteImport.update({
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApproachRoute = ApproachRouteImport.update({
+  id: '/approach',
+  path: '/approach',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactRoute = ContactRouteImport.update({
@@ -50,118 +57,135 @@ const MethodologyRoute = MethodologyRouteImport.update({
   path: '/methodology',
   getParentRoute: () => rootRouteImport,
 } as any)
-const EngineeringSolutionsIndexRoute =
-  EngineeringSolutionsIndexRouteImport.update({
-    id: '/engineering-solutions/',
-    path: '/engineering-solutions/',
+const SpiceSigmaRoute = SpiceSigmaRouteImport.update({
+  id: '/spice-sigma',
+  path: '/spice-sigma',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EngineeringSolutionsSplatRoute =
+  EngineeringSolutionsSplatRouteImport.update({
+    id: '/engineering-solutions/$',
+    path: '/engineering-solutions/$',
     getParentRoute: () => rootRouteImport,
   } as any)
-const EngineeringSolutionsSlugRoute =
-  EngineeringSolutionsSlugRouteImport.update({
-    id: '/engineering-solutions/$slug',
-    path: '/engineering-solutions/$slug',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const IndustrialConsultingIndexRoute =
-  IndustrialConsultingIndexRouteImport.update({
-    id: '/industrial-consulting/',
-    path: '/industrial-consulting/',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const IndustrialConsultingSlugRoute =
-  IndustrialConsultingSlugRouteImport.update({
-    id: '/industrial-consulting/$slug',
-    path: '/industrial-consulting/$slug',
+const ExpertiseIndexRoute = ExpertiseIndexRouteImport.update({
+  id: '/expertise/',
+  path: '/expertise/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExpertiseSlugRoute = ExpertiseSlugRouteImport.update({
+  id: '/expertise/$slug',
+  path: '/expertise/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const IndustrialConsultingSplatRoute =
+  IndustrialConsultingSplatRouteImport.update({
+    id: '/industrial-consulting/$',
+    path: '/industrial-consulting/$',
     getParentRoute: () => rootRouteImport,
   } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/approach': typeof ApproachRoute
   '/contact': typeof ContactRoute
   '/industries': typeof IndustriesRoute
   '/insights': typeof InsightsRoute
   '/methodology': typeof MethodologyRoute
-  '/engineering-solutions/$slug': typeof EngineeringSolutionsSlugRoute
-  '/industrial-consulting/$slug': typeof IndustrialConsultingSlugRoute
-  '/engineering-solutions/': typeof EngineeringSolutionsIndexRoute
-  '/industrial-consulting/': typeof IndustrialConsultingIndexRoute
+  '/spice-sigma': typeof SpiceSigmaRoute
+  '/engineering-solutions/$': typeof EngineeringSolutionsSplatRoute
+  '/expertise/$slug': typeof ExpertiseSlugRoute
+  '/industrial-consulting/$': typeof IndustrialConsultingSplatRoute
+  '/expertise/': typeof ExpertiseIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/approach': typeof ApproachRoute
   '/contact': typeof ContactRoute
   '/industries': typeof IndustriesRoute
   '/insights': typeof InsightsRoute
   '/methodology': typeof MethodologyRoute
-  '/engineering-solutions/$slug': typeof EngineeringSolutionsSlugRoute
-  '/industrial-consulting/$slug': typeof IndustrialConsultingSlugRoute
-  '/engineering-solutions': typeof EngineeringSolutionsIndexRoute
-  '/industrial-consulting': typeof IndustrialConsultingIndexRoute
+  '/spice-sigma': typeof SpiceSigmaRoute
+  '/engineering-solutions/$': typeof EngineeringSolutionsSplatRoute
+  '/expertise/$slug': typeof ExpertiseSlugRoute
+  '/industrial-consulting/$': typeof IndustrialConsultingSplatRoute
+  '/expertise': typeof ExpertiseIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/approach': typeof ApproachRoute
   '/contact': typeof ContactRoute
   '/industries': typeof IndustriesRoute
   '/insights': typeof InsightsRoute
   '/methodology': typeof MethodologyRoute
-  '/engineering-solutions/$slug': typeof EngineeringSolutionsSlugRoute
-  '/industrial-consulting/$slug': typeof IndustrialConsultingSlugRoute
-  '/engineering-solutions/': typeof EngineeringSolutionsIndexRoute
-  '/industrial-consulting/': typeof IndustrialConsultingIndexRoute
+  '/spice-sigma': typeof SpiceSigmaRoute
+  '/engineering-solutions/$': typeof EngineeringSolutionsSplatRoute
+  '/expertise/$slug': typeof ExpertiseSlugRoute
+  '/industrial-consulting/$': typeof IndustrialConsultingSplatRoute
+  '/expertise/': typeof ExpertiseIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/about'
+    | '/approach'
     | '/contact'
     | '/industries'
     | '/insights'
     | '/methodology'
-    | '/engineering-solutions/$slug'
-    | '/industrial-consulting/$slug'
-    | '/engineering-solutions/'
-    | '/industrial-consulting/'
+    | '/spice-sigma'
+    | '/engineering-solutions/$'
+    | '/expertise/$slug'
+    | '/industrial-consulting/$'
+    | '/expertise/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/about'
+    | '/approach'
     | '/contact'
     | '/industries'
     | '/insights'
     | '/methodology'
-    | '/engineering-solutions/$slug'
-    | '/industrial-consulting/$slug'
-    | '/engineering-solutions'
-    | '/industrial-consulting'
+    | '/spice-sigma'
+    | '/engineering-solutions/$'
+    | '/expertise/$slug'
+    | '/industrial-consulting/$'
+    | '/expertise'
   id:
     | '__root__'
     | '/'
     | '/about'
+    | '/approach'
     | '/contact'
     | '/industries'
     | '/insights'
     | '/methodology'
-    | '/engineering-solutions/$slug'
-    | '/industrial-consulting/$slug'
-    | '/engineering-solutions/'
-    | '/industrial-consulting/'
+    | '/spice-sigma'
+    | '/engineering-solutions/$'
+    | '/expertise/$slug'
+    | '/industrial-consulting/$'
+    | '/expertise/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  ApproachRoute: typeof ApproachRoute
   ContactRoute: typeof ContactRoute
   IndustriesRoute: typeof IndustriesRoute
   InsightsRoute: typeof InsightsRoute
   MethodologyRoute: typeof MethodologyRoute
-  EngineeringSolutionsSlugRoute: typeof EngineeringSolutionsSlugRoute
-  IndustrialConsultingSlugRoute: typeof IndustrialConsultingSlugRoute
-  EngineeringSolutionsIndexRoute: typeof EngineeringSolutionsIndexRoute
-  IndustrialConsultingIndexRoute: typeof IndustrialConsultingIndexRoute
+  SpiceSigmaRoute: typeof SpiceSigmaRoute
+  EngineeringSolutionsSplatRoute: typeof EngineeringSolutionsSplatRoute
+  ExpertiseSlugRoute: typeof ExpertiseSlugRoute
+  IndustrialConsultingSplatRoute: typeof IndustrialConsultingSplatRoute
+  ExpertiseIndexRoute: typeof ExpertiseIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -178,6 +202,13 @@ declare module '@tanstack/react-router' {
       path: '/about'
       fullPath: '/about'
       preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/approach': {
+      id: '/approach'
+      path: '/approach'
+      fullPath: '/approach'
+      preLoaderRoute: typeof ApproachRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contact': {
@@ -208,32 +239,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MethodologyRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/engineering-solutions/': {
-      id: '/engineering-solutions/'
-      path: '/engineering-solutions'
-      fullPath: '/engineering-solutions/'
-      preLoaderRoute: typeof EngineeringSolutionsIndexRouteImport
+    '/spice-sigma': {
+      id: '/spice-sigma'
+      path: '/spice-sigma'
+      fullPath: '/spice-sigma'
+      preLoaderRoute: typeof SpiceSigmaRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/engineering-solutions/$slug': {
-      id: '/engineering-solutions/$slug'
-      path: '/engineering-solutions/$slug'
-      fullPath: '/engineering-solutions/$slug'
-      preLoaderRoute: typeof EngineeringSolutionsSlugRouteImport
+    '/engineering-solutions/$': {
+      id: '/engineering-solutions/$'
+      path: '/engineering-solutions/$'
+      fullPath: '/engineering-solutions/$'
+      preLoaderRoute: typeof EngineeringSolutionsSplatRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/industrial-consulting/': {
-      id: '/industrial-consulting/'
-      path: '/industrial-consulting'
-      fullPath: '/industrial-consulting/'
-      preLoaderRoute: typeof IndustrialConsultingIndexRouteImport
+    '/expertise/': {
+      id: '/expertise/'
+      path: '/expertise'
+      fullPath: '/expertise/'
+      preLoaderRoute: typeof ExpertiseIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/industrial-consulting/$slug': {
-      id: '/industrial-consulting/$slug'
-      path: '/industrial-consulting/$slug'
-      fullPath: '/industrial-consulting/$slug'
-      preLoaderRoute: typeof IndustrialConsultingSlugRouteImport
+    '/expertise/$slug': {
+      id: '/expertise/$slug'
+      path: '/expertise/$slug'
+      fullPath: '/expertise/$slug'
+      preLoaderRoute: typeof ExpertiseSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/industrial-consulting/$': {
+      id: '/industrial-consulting/$'
+      path: '/industrial-consulting/$'
+      fullPath: '/industrial-consulting/$'
+      preLoaderRoute: typeof IndustrialConsultingSplatRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -242,14 +280,16 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  ApproachRoute: ApproachRoute,
   ContactRoute: ContactRoute,
   IndustriesRoute: IndustriesRoute,
   InsightsRoute: InsightsRoute,
   MethodologyRoute: MethodologyRoute,
-  EngineeringSolutionsSlugRoute: EngineeringSolutionsSlugRoute,
-  IndustrialConsultingSlugRoute: IndustrialConsultingSlugRoute,
-  EngineeringSolutionsIndexRoute: EngineeringSolutionsIndexRoute,
-  IndustrialConsultingIndexRoute: IndustrialConsultingIndexRoute,
+  SpiceSigmaRoute: SpiceSigmaRoute,
+  EngineeringSolutionsSplatRoute: EngineeringSolutionsSplatRoute,
+  ExpertiseSlugRoute: ExpertiseSlugRoute,
+  IndustrialConsultingSplatRoute: IndustrialConsultingSplatRoute,
+  ExpertiseIndexRoute: ExpertiseIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

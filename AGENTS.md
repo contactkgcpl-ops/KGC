@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- All site content (services, industries, approach, contact) lives in `src/data/site.ts`; pages read from it so copy changes happen in one place.
+- Old URLs (/industrial-consulting/*, /engineering-solutions/*, /methodology) are kept as redirect routes because the site was already published.
+- The enquiry form hands off to WhatsApp/email (no backend) until Lovable Cloud is enabled.

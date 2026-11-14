@@ -1,9 +1,8 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight, Check, Mail, MessageCircle, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { services, type Service } from "@/data/site";
+import { contact, services, type Service } from "@/data/site";
 import { CTASection, Reveal, SectionHeading } from "./primitives";
-import { EnquiryForm } from "./EnquiryForm";
 
 export function ServiceDetail({ s }: { s: Service }) {
   const idx = services.findIndex((x) => x.slug === s.slug);
@@ -121,22 +120,36 @@ export function ServiceDetail({ s }: { s: Service }) {
       </section>
 
       <section id="consult" className="scroll-mt-24 bg-muted section-space">
-        <div className="container-x grid gap-12 lg:grid-cols-[1fr_1.5fr]">
-          <div>
-            <SectionHeading
-              eyebrow="Consultation"
-              title="Discuss this with me."
-              text="Share a short description of your plant or project and I'll respond personally."
-            />
-            <Link
-              to="/expertise/$slug"
-              params={{ slug: next.slug }}
-              className="mt-10 inline-flex items-center gap-2 text-sm font-semibold text-navy hover:text-primary"
-            >
-              Next: {next.title} <ArrowRight className="size-4" />
-            </Link>
+        <div className="container-x">
+          <SectionHeading
+            eyebrow="Consultation"
+            title="Discuss this with me."
+            text={`Tell me about your ${s.title.toLowerCase()} requirement over WhatsApp, email or a call — I'll respond personally.`}
+          />
+          <div className="mt-9 flex flex-wrap gap-3">
+            <Button asChild size="lg">
+              <a href={contact.whatsapp} target="_blank" rel="noreferrer">
+                <MessageCircle /> Chat on WhatsApp
+              </a>
+            </Button>
+            <Button asChild size="lg" variant="outline">
+              <a href={`mailto:${contact.email}`}>
+                <Mail /> {contact.email}
+              </a>
+            </Button>
+            <Button asChild size="lg" variant="outline">
+              <a href={contact.phoneHref}>
+                <Phone /> {contact.phoneDisplay}
+              </a>
+            </Button>
           </div>
-          <EnquiryForm defaultInterest={s.title} />
+          <Link
+            to="/expertise/$slug"
+            params={{ slug: next.slug }}
+            className="mt-10 inline-flex items-center gap-2 text-sm font-semibold text-navy hover:text-primary"
+          >
+            Next: {next.title} <ArrowRight className="size-4" />
+          </Link>
         </div>
       </section>
       <CTASection />

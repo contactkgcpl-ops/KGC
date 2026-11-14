@@ -32,7 +32,7 @@ use the editor.
 ## Project rules
 - All site content (services, industries, approach, contact) lives in `src/data/site.ts`; pages read from it so copy changes happen in one place.
 - Old URLs (/industrial-consulting/*, /engineering-solutions/*, /methodology) are kept as redirect routes because the site was already published.
-- The enquiry form hands off to WhatsApp/email (no backend) until Lovable Cloud is enabled.
+- No enquiry form: contact happens only via direct email, phone and WhatsApp links (client's decision); a floating WhatsApp button (WhatsAppFloat in primitives.tsx) sits site-wide at bottom-right, with BackToTop stacked above it.
 - Shared layout and motion tokens live in src/styles.css; reuse section-space, hero-space and portrait utilities to keep page rhythm consistent.
 - Reuse ExpertisePanel for editorial profile layouts; it reads existing service data rather than introducing unverified credentials.
 - Entrance motion uses CSS and IntersectionObserver, with reduced-motion support and no animation dependency, to keep mobile rendering lightweight.

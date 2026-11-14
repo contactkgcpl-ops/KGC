@@ -37,6 +37,7 @@
   --color-silver: var(--silver);
   --color-offwhite: var(--offwhite);
   --color-on-dark: var(--on-dark);
+  --color-whatsapp: var(--whatsapp);
   --color-on-dark-muted: var(--on-dark-muted);
   --color-line-dark: var(--line-dark);
   --color-chart-1: var(--chart-1);
@@ -56,6 +57,7 @@
   --silver: oklch(0.92 0.008 260);
   --charcoal: oklch(0.27 0.02 265); /* #252A34 */
   --on-dark: oklch(0.985 0.003 265);
+  --whatsapp: oklch(0.779 0.192 155.4); /* WhatsApp brand green #25D366 */
   --on-dark-muted: oklch(0.78 0.02 262);
   --line-dark: oklch(1 0 0 / 12%);
 

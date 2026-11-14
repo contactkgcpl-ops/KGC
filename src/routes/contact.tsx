@@ -1,8 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Mail, MapPin, Phone, MessageCircle } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { contact } from "@/data/site";
-import { EnquiryForm } from "@/components/site/EnquiryForm";
-import { PageHero } from "@/components/site/primitives";
+import { PageHero, Reveal } from "@/components/site/primitives";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -35,35 +35,49 @@ function Page() {
       <PageHero
         eyebrow="Contact"
         title="Let's Discuss Your Manufacturing Challenges."
-        text="Whether you are evaluating a new project, improving production efficiency or seeking better control over manufacturing costs — tell me about your requirement."
+        text="Whether you are evaluating a new project, improving production efficiency or seeking better control over manufacturing costs — reach out directly."
       />
       <section className="section-space">
-        <div className="container-x grid gap-12 lg:grid-cols-[1fr_1.6fr]">
-          <div className="space-y-6">
-            {info.map((x) => (
-              <div key={x.l} className="flex gap-4 border-b border-border pb-6">
-                <x.icon className="mt-1 size-5 text-primary" />
-                <div className="min-w-0">
-                  <div className="tech text-xs uppercase tracking-[0.14em] text-muted-foreground">
-                    {x.l}
-                  </div>
-                  {x.href ? (
-                    <a
-                      href={x.href}
-                      target={x.href.startsWith("http") ? "_blank" : undefined}
-                      rel="noreferrer"
-                      className="mt-1 block break-all font-display text-lg font-semibold text-navy hover:text-primary"
-                    >
+        <div className="container-x max-w-3xl">
+          <div className="grid gap-px bg-border sm:grid-cols-2">
+            {info.map((x, i) => (
+              <Reveal key={x.l} delay={i * 80} className="bg-card">
+                <a
+                  href={x.href}
+                  target={x.href?.startsWith("http") ? "_blank" : undefined}
+                  rel="noreferrer"
+                  className="group flex h-full flex-col gap-4 p-8"
+                >
+                  <x.icon className="size-6 text-primary" />
+                  <div>
+                    <div className="tech text-xs uppercase tracking-[0.14em] text-muted-foreground">
+                      {x.l}
+                    </div>
+                    <div className="mt-1 break-all font-display text-lg font-semibold text-navy group-hover:text-primary">
                       {x.v}
-                    </a>
-                  ) : (
-                    <div className="mt-1 font-display text-lg font-semibold text-navy">{x.v}</div>
-                  )}
-                </div>
-              </div>
+                    </div>
+                  </div>
+                </a>
+              </Reveal>
             ))}
           </div>
-          <EnquiryForm />
+          <Reveal delay={200}>
+            <div className="mt-10 flex flex-wrap gap-3">
+              <Button asChild size="lg">
+                <a href={contact.whatsapp} target="_blank" rel="noreferrer">
+                  <MessageCircle /> Chat on WhatsApp
+                </a>
+              </Button>
+              <Button asChild size="lg" variant="outline">
+                <a href={`mailto:${contact.email}`}>
+                  <Mail /> Send an Email
+                </a>
+              </Button>
+            </div>
+            <p className="mt-6 text-sm text-muted-foreground">
+              I respond personally to every enquiry, usually within one working day.
+            </p>
+          </Reveal>
         </div>
       </section>
     </>

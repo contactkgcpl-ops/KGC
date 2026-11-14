@@ -12,7 +12,7 @@ import { useEffect, type ReactNode } from "react";
 
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
-import { BackToTop } from "@/components/site/primitives";
+import { BackToTop, WhatsAppFloat } from "@/components/site/primitives";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
@@ -130,6 +130,7 @@ function RootComponent() {
       </main>
       <Footer />
       <BackToTop />
+      <WhatsAppFloat />
     </QueryClientProvider>
   );
 }

@@ -42,6 +42,7 @@ export function Header() {
   }, [open]);
 
   return (
+    <>
     <header
       className={`sticky top-0 z-50 border-b transition-colors ${scrolled ? "border-line-dark bg-navy/95 backdrop-blur" : "border-transparent bg-navy"}`}
     >
@@ -108,8 +109,9 @@ export function Header() {
           {open ? <X className="size-6" /> : <Menu className="size-6" />}
         </Button>
       </div>
+    </header>
       {open && (
-        <div className="fixed inset-x-0 top-18 bottom-0 overflow-y-auto bg-navy xl:hidden">
+        <div className="fixed inset-x-0 top-18 bottom-0 z-40 overflow-y-auto bg-navy xl:hidden">
           <nav className="container-x flex flex-col py-6" aria-label="Mobile">
             {navItems.map((n) => (
               <div key={n.to} className="border-b border-line-dark">
@@ -145,6 +147,6 @@ export function Header() {
           </nav>
         </div>
       )}
-    </header>
+    </>
   );
 }

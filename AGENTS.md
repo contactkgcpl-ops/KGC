@@ -33,3 +33,6 @@ use the editor.
 - All site content (services, industries, approach, contact) lives in `src/data/site.ts`; pages read from it so copy changes happen in one place.
 - Old URLs (/industrial-consulting/*, /engineering-solutions/*, /methodology) are kept as redirect routes because the site was already published.
 - The enquiry form hands off to WhatsApp/email (no backend) until Lovable Cloud is enabled.
+- Shared layout and motion tokens live in src/styles.css; reuse section-space, hero-space and portrait utilities to keep page rhythm consistent.
+- Reuse ExpertisePanel for editorial profile layouts; it reads existing service data rather than introducing unverified credentials.
+- Entrance motion uses CSS and IntersectionObserver, with reduced-motion support and no animation dependency, to keep mobile rendering lightweight.

@@ -10,9 +10,17 @@ export const Route = createFileRoute("/expertise/$slug")({
   },
   head: ({ loaderData }) => {
     const s = loaderData ? getService(loaderData.slug) : undefined;
-    if (!s) return { meta: [{ title: "Service not found — Er. Keval Gandhi" }, { name: "robots", content: "noindex" }] };
+    if (!s)
+      return {
+        meta: [
+          { title: "Service not found — Er. Keval Gandhi" },
+          { name: "robots", content: "noindex" },
+        ],
+      };
     return {
       meta: [
+        { property: "og:type", content: "website" },
+        { name: "twitter:card", content: "summary_large_image" },
         { title: s.seo.title },
         { name: "description", content: s.seo.description },
         { property: "og:title", content: s.seo.title },
@@ -25,5 +33,7 @@ export const Route = createFileRoute("/expertise/$slug")({
 
 function Page() {
   const { slug } = Route.useLoaderData();
-  return <ServiceDetail s={getService(slug)!} />;
+  const service = getService(slug);
+  if (!service) throw notFound();
+  return <ServiceDetail s={service} />;
 }

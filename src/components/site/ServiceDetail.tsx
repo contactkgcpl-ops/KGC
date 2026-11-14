@@ -7,22 +7,28 @@ import { EnquiryForm } from "./EnquiryForm";
 
 export function ServiceDetail({ s }: { s: Service }) {
   const idx = services.findIndex((x) => x.slug === s.slug);
-  const next = services[(idx + 1) % services.length]!;
+  const next = services[(idx + 1) % services.length] ?? s;
   return (
     <>
       <section className="bg-navy">
         <div className="container-x grid items-center gap-12 py-20 lg:grid-cols-[1.2fr_1fr] lg:py-24">
           <div>
             <div className="eyebrow on-dark-eyebrow">Expertise · 0{idx + 1}</div>
-            <h1 className="mt-6 text-4xl font-extrabold leading-[1.05] text-on-dark md:text-5xl">{s.title}</h1>
+            <h1 className="mt-6 text-4xl font-extrabold leading-[1.05] text-on-dark md:text-5xl">
+              {s.title}
+            </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-on-dark-muted">{s.short}</p>
-            <Button asChild size="lg" className="mt-9"><a href="#consult">Discuss this service <ArrowRight /></a></Button>
+            <Button asChild size="lg" className="mt-9">
+              <a href="#consult">
+                Discuss this service <ArrowRight />
+              </a>
+            </Button>
           </div>
           <img src={s.image} alt={s.title} className="aspect-[4/3] w-full bg-card object-cover" />
         </div>
       </section>
 
-      <section className="py-20 md:py-28">
+      <section className="section-space">
         <div className="container-x grid gap-14 lg:grid-cols-2">
           <div>
             <SectionHeading eyebrow="What it means" title="The service, explained." />
@@ -35,26 +41,32 @@ export function ServiceDetail({ s }: { s: Service }) {
         </div>
       </section>
 
-      <section className="bg-muted py-20 md:py-28">
+      <section className="bg-muted section-space">
         <div className="container-x grid gap-14 lg:grid-cols-[1fr_1.3fr]">
           <SectionHeading eyebrow="Challenges addressed" title="Problems I typically see." />
           <ul className="grid gap-px bg-border sm:grid-cols-2">
-            {s.challenges.map((c) => <li key={c} className="bg-card p-6 text-[15px] text-navy">{c}</li>)}
+            {s.challenges.map((c) => (
+              <li key={c} className="bg-card p-6 text-[15px] text-navy">
+                {c}
+              </li>
+            ))}
           </ul>
         </div>
       </section>
 
-      <section className="py-20 md:py-28">
+      <section className="section-space">
         <div className="container-x">
           <blockquote className="max-w-4xl border-l-2 border-primary pl-8">
             <div className="eyebrow">My perspective</div>
-            <p className="mt-5 font-display text-2xl font-semibold leading-snug text-navy md:text-3xl">"{s.perspective}"</p>
+            <p className="mt-5 font-display text-2xl font-semibold leading-snug text-navy md:text-3xl">
+              "{s.perspective}"
+            </p>
             <footer className="tech mt-5 text-sm text-muted-foreground">— Er. Keval Gandhi</footer>
           </blockquote>
         </div>
       </section>
 
-      <section className="bg-muted py-20 md:py-28">
+      <section className="bg-muted section-space">
         <div className="container-x">
           <SectionHeading eyebrow="Scope of work" title="What the engagement covers." />
           <div className="mt-12 grid gap-px bg-border md:grid-cols-2 lg:grid-cols-3">
@@ -67,16 +79,25 @@ export function ServiceDetail({ s }: { s: Service }) {
             ))}
           </div>
           <div className="mt-10 flex flex-wrap gap-2">
-            <span className="tech mr-2 self-center text-xs uppercase tracking-[0.14em] text-muted-foreground">Technical areas</span>
-            {s.technical.map((t) => <span key={t} className="tech border border-border bg-card px-3 py-1.5 text-xs text-navy">{t}</span>)}
+            <span className="tech mr-2 self-center text-xs uppercase tracking-[0.14em] text-muted-foreground">
+              Technical areas
+            </span>
+            {s.technical.map((t) => (
+              <span
+                key={t}
+                className="tech border border-border bg-card px-3 py-1.5 text-xs text-navy"
+              >
+                {t}
+              </span>
+            ))}
           </div>
         </div>
       </section>
 
-      <section className="bg-navy py-20 md:py-28">
+      <section className="bg-navy section-space">
         <div className="container-x">
           <SectionHeading dark eyebrow="Consulting approach" title="How I work on this." />
-          <ol className="mt-12 grid gap-px bg-line-dark md:grid-cols-5">
+          <ol className="mt-12 grid gap-px bg-line-dark sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
             {s.approach.map((a, i) => (
               <li key={a.t} className="bg-navy p-6">
                 <span className="tech text-sm on-dark-eyebrow">0{i + 1}</span>
@@ -88,20 +109,30 @@ export function ServiceDetail({ s }: { s: Service }) {
         </div>
       </section>
 
-      <section className="py-20 md:py-28">
+      <section className="section-space">
         <div className="container-x grid gap-12 lg:grid-cols-3">
           <List title="Expected deliverables" items={s.deliverables} />
           <List title="Potential business benefits" items={s.benefits} />
           <List title="Applicable industries" items={s.industries} />
         </div>
-        <p className="container-x mt-8 text-xs text-muted-foreground">Exact scope and deliverables are agreed for each engagement.</p>
+        <p className="container-x mt-8 text-xs text-muted-foreground">
+          Exact scope and deliverables are agreed for each engagement.
+        </p>
       </section>
 
-      <section id="consult" className="scroll-mt-24 bg-muted py-20 md:py-28">
+      <section id="consult" className="scroll-mt-24 bg-muted section-space">
         <div className="container-x grid gap-12 lg:grid-cols-[1fr_1.5fr]">
           <div>
-            <SectionHeading eyebrow="Consultation" title="Discuss this with me." text="Share a short description of your plant or project and I'll respond personally." />
-            <Link to="/expertise/$slug" params={{ slug: next.slug }} className="mt-10 inline-flex items-center gap-2 text-sm font-semibold text-navy hover:text-primary">
+            <SectionHeading
+              eyebrow="Consultation"
+              title="Discuss this with me."
+              text="Share a short description of your plant or project and I'll respond personally."
+            />
+            <Link
+              to="/expertise/$slug"
+              params={{ slug: next.slug }}
+              className="mt-10 inline-flex items-center gap-2 text-sm font-semibold text-navy hover:text-primary"
+            >
               Next: {next.title} <ArrowRight className="size-4" />
             </Link>
           </div>
@@ -119,7 +150,10 @@ function List({ title, items }: { title: string; items: string[] }) {
       <h3 className="border-b border-border pb-4 text-xl font-bold text-navy">{title}</h3>
       <ul className="mt-4 space-y-3">
         {items.map((d) => (
-          <li key={d} className="flex gap-3 text-[15px] text-muted-foreground"><Check className="mt-0.5 size-4 shrink-0 text-primary" />{d}</li>
+          <li key={d} className="flex gap-3 text-[15px] text-muted-foreground">
+            <Check className="mt-0.5 size-4 shrink-0 text-primary" />
+            {d}
+          </li>
         ))}
       </ul>
     </div>

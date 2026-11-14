@@ -89,13 +89,17 @@ function Page() {
           </div>
           <div>
             <h3 className="text-xl font-bold text-navy">Where spice plants lose margin</h3>
-            <ul className="mt-6 grid gap-px bg-border sm:grid-cols-2">
-              {losses.map((l) => (
-                <li key={l} className="bg-muted p-5 text-navy">
-                  {l}
-                </li>
+            <div className="mt-6 grid gap-px bg-border sm:grid-cols-2">
+              {losses.map((l, i) => (
+                <Reveal
+                  key={l}
+                  delay={i * 80}
+                  className="flex min-h-24 items-center bg-muted p-5"
+                >
+                  <span className="font-medium text-navy">{l}</span>
+                </Reveal>
               ))}
-            </ul>
+            </div>
           </div>
         </Reveal>
       </section>

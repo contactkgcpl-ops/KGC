@@ -228,18 +228,26 @@ function Home() {
       {/* APPROACH */}
       <section className="bg-navy section-space">
         <div className="container-x">
-          <SectionHeading
-            dark
-            eyebrow="My consulting approach"
-            title="A disciplined path from understanding to results."
-          />
-          <ol className="mt-14 grid gap-px bg-line-dark md:grid-cols-5">
+          <Reveal>
+            <SectionHeading
+              dark
+              eyebrow="My consulting approach"
+              title="A disciplined path from understanding to results."
+            />
+          </Reveal>
+          <ol className="mt-14 grid sm:gap-px sm:bg-line-dark sm:grid-cols-2 lg:grid-cols-5">
             {approach.map((a, i) => (
-              <li key={a.t} className="bg-navy p-7">
-                <span className="tech text-sm on-dark-eyebrow">0{i + 1}</span>
-                <h3 className="mt-4 text-lg font-bold text-on-dark">{a.t}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-on-dark-muted">{a.d}</p>
-              </li>
+              <Reveal key={a.t} delay={i * 100} className="bg-navy">
+                <li className="relative h-full border-l border-line-dark py-6 pl-8 sm:border-l-0 sm:p-7">
+                  <span
+                    aria-hidden="true"
+                    className="absolute top-7 left-0 size-2 -translate-x-1/2 rounded-full bg-primary sm:hidden"
+                  />
+                  <span className="tech text-sm on-dark-eyebrow">0{i + 1}</span>
+                  <h3 className="mt-4 text-lg font-bold text-on-dark">{a.t}</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-on-dark-muted">{a.d}</p>
+                </li>
+              </Reveal>
             ))}
           </ol>
         </div>

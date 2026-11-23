@@ -93,6 +93,8 @@
   --hero-space: 3rem;
   --motion-duration: 600ms;
   --motion-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --hero-portrait-edge: linear-gradient(90deg, var(--navy), transparent 7%, transparent 97%, var(--navy));
+  --hero-portrait-end: linear-gradient(180deg, var(--navy), transparent 5%, transparent 96%, var(--navy));
 }
 
 @layer base {
@@ -232,6 +234,65 @@
   height: 100%;
   object-fit: contain;
   object-position: center;
+}
+@utility home-hero-layout {
+  padding-block: 2.5rem;
+  @media (min-width: 768px) {
+    padding-block: 3rem;
+  }
+}
+@utility home-hero-portrait {
+  max-width: 24rem;
+  @media (min-width: 1024px) {
+    max-width: 27rem;
+  }
+  @media (min-width: 1280px) {
+    max-width: 28rem;
+  }
+}
+@utility home-hero-heading {
+  @media (min-width: 768px) and (max-width: 1023px) {
+    font-size: 2.25rem;
+    line-height: 1.18;
+  }
+}
+@utility home-hero-image {
+  object-position: right center;
+  @media (max-width: 767px) {
+    object-position: center top;
+  }
+}
+@utility home-hero-photo {
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: var(--hero-portrait-edge), var(--hero-portrait-end);
+  }
+}
+@utility home-hero-eyebrow {
+  animation: hero-fade 600ms var(--motion-ease) both;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+    opacity: 1;
+  }
+}
+@utility home-hero-portrait-entrance {
+  animation: hero-portrait-in 750ms var(--motion-ease) 120ms both;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes hero-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes hero-portrait-in {
+  from { opacity: 0; transform: translateX(14px); }
+  to { opacity: 1; transform: none; }
 }
 @utility image-hover {
   transition: transform var(--motion-duration) var(--motion-ease);

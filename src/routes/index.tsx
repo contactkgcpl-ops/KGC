@@ -43,13 +43,13 @@ function Home() {
     <>
       {/* HERO */}
       <section className="relative overflow-hidden bg-navy">
-        <div className="container-x grid items-center gap-10 hero-space md:grid-cols-[1.22fr_1fr] lg:gap-14">
+        <div className="container-x home-hero-layout grid items-center gap-8 md:grid-cols-[minmax(0,1.22fr)_minmax(0,1fr)] lg:gap-10">
           <div className="min-w-0">
-            <div className="entrance eyebrow on-dark-eyebrow flex items-center gap-3">
+            <div className="home-hero-eyebrow eyebrow on-dark-eyebrow flex items-center gap-3">
               <span className="h-px w-8 bg-current" />
               Food Industry Consultant · Process Engineering Advisor
             </div>
-            <h1 className="entrance entrance-heading mt-6 max-w-2xl heading-page font-extrabold text-on-dark">
+            <h1 className="entrance entrance-heading mt-6 max-w-2xl heading-page home-hero-heading font-extrabold text-on-dark">
               Engineering Better Manufacturing. Building More Profitable Food Businesses.
             </h1>
             <p className="entrance entrance-copy mt-6 max-w-xl text-base leading-relaxed text-on-dark-muted lg:text-lg">
@@ -72,21 +72,17 @@ function Home() {
               </Button>
             </div>
           </div>
-          <figure className="portrait-entrance mx-auto w-full max-w-md md:max-w-none">
-            <div className="aspect-[1275/1211] overflow-hidden bg-card">
+          <figure className="home-hero-portrait home-hero-portrait-entrance mx-auto w-full md:ml-auto md:mr-0">
+            <div className="home-hero-photo relative aspect-[853/1280]">
               <img
-                src={img.portrait}
-                alt="Er. Keval Gandhi, food industry consultant"
-                width={1275}
-                height={1211}
+                src={img.heroPortrait}
+                alt="Black-and-white professional portrait of Er. Keval Gandhi, food industry consultant"
+                width={853}
+                height={1280}
                 fetchPriority="high"
-                className="portrait-image"
+                className="portrait-image home-hero-image"
               />
             </div>
-            <figcaption className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-line-dark pt-4 text-on-dark">
-              <span className="font-display text-sm font-semibold">Er. Keval Gandhi</span>
-              <span className="text-xs text-on-dark-muted">Food Industry Consultant</span>
-            </figcaption>
           </figure>
         </div>
       </section>

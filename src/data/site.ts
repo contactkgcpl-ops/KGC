@@ -1,4 +1,5 @@
 import portrait from "@/assets/kgc/keval-gandhi-portrait.jpg.asset.json";
+import editorialPortrait from "@/assets/kgc/keval-gandhi-editorial.webp.asset.json";
 import factory from "@/assets/kgc/factory-setup.png.asset.json";
 import indSpices from "@/assets/kgc/ind-spices.png.asset.json";
 import indPremix from "@/assets/kgc/ind-premixes.png.asset.json";
@@ -16,6 +17,7 @@ import spiceLab from "@/assets/kgc/spice-sigma-lab.jpg.asset.json";
 
 export const img = {
   portrait: portrait.url,
+  heroPortrait: editorialPortrait.url,
   factory: factory.url,
   spiceLab: spiceLab.url,
   stepUnderstand: stepUnderstand.url,

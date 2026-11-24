@@ -1,5 +1,5 @@
 import portrait from "@/assets/kgc/keval-gandhi-portrait.jpg.asset.json";
-import editorialPortrait from "@/assets/kgc/keval-gandhi-editorial.webp.asset.json";
+import editorialPortrait from "@/assets/kgc/keval-gandhi-hero.webp.asset.json";
 import factory from "@/assets/kgc/factory-setup.png.asset.json";
 import indSpices from "@/assets/kgc/ind-spices.png.asset.json";
 import indPremix from "@/assets/kgc/ind-premixes.png.asset.json";
@@ -41,9 +41,18 @@ export const contact = {
 export const tagline = "Know Your Actual Cost. Control Your Losses. Improve Your Profitability.";
 
 export const essentials = [
-  { t: "The Right Process", d: "Optimised production flow, suitable machinery and elimination of avoidable waste." },
-  { t: "The Right Cost Structure", d: "Actual per-kg cost, controlled losses and protected margins." },
-  { t: "The Right Management System", d: "Planning discipline, plant reporting and structured operational control." },
+  {
+    t: "The Right Process",
+    d: "Optimised production flow, suitable machinery and elimination of avoidable waste.",
+  },
+  {
+    t: "The Right Cost Structure",
+    d: "Actual per-kg cost, controlled losses and protected margins.",
+  },
+  {
+    t: "The Right Management System",
+    d: "Planning discipline, plant reporting and structured operational control.",
+  },
 ];
 
 export interface Service {
@@ -76,11 +85,13 @@ export const services: Service[] = [
   {
     slug: "cost-control-profitability-audit",
     title: "Food Industry Cost Control & Profitability Audit",
-    short: "Identify cost leakages and understand the actual economics of manufacturing — from raw material to finished SKU.",
+    short:
+      "Identify cost leakages and understand the actual economics of manufacturing — from raw material to finished SKU.",
     image: svcCost.url,
     seo: {
       title: "Food Industry Cost Control & Profitability Audit — Er. Keval Gandhi",
-      description: "A shop-floor audit of raw material, yield, wastage, packaging, labour and utility costs to reveal actual product and SKU profitability for food manufacturers.",
+      description:
+        "A shop-floor audit of raw material, yield, wastage, packaging, labour and utility costs to reveal actual product and SKU profitability for food manufacturers.",
     },
     meaning:
       "A cost control and profitability audit is a structured examination of what it actually costs to make each product in your plant. I trace money through the manufacturing system — from raw material receipt to packed goods — and compare what should be consumed against what is actually consumed.",
@@ -97,21 +108,61 @@ export const services: Service[] = [
     perspective:
       "I start on the shop floor, not in the spreadsheet. Cost problems are usually process problems in disguise, so I look at how material actually moves, where it is lost and how production is recorded — and then translate that into numbers management can act on.",
     scope: [
-      { t: "Raw material consumption", d: "Recipe standards versus actual floor usage, batch by batch." },
-      { t: "Material yield", d: "Input-to-output recovery, including moisture and process shrinkage." },
-      { t: "Manufacturing losses & wastage", d: "Spillage, rejects, rework and handling losses across each stage." },
-      { t: "Packaging cost", d: "Film, pouch, carton and label consumption and wastage during packing." },
+      {
+        t: "Raw material consumption",
+        d: "Recipe standards versus actual floor usage, batch by batch.",
+      },
+      {
+        t: "Material yield",
+        d: "Input-to-output recovery, including moisture and process shrinkage.",
+      },
+      {
+        t: "Manufacturing losses & wastage",
+        d: "Spillage, rejects, rework and handling losses across each stage.",
+      },
+      {
+        t: "Packaging cost",
+        d: "Film, pouch, carton and label consumption and wastage during packing.",
+      },
       { t: "Labour cost", d: "Manpower deployment, idle time and overtime per shift and product." },
-      { t: "Utility expenses", d: "Power, fuel and water consumption linked to production output." },
-      { t: "Conversion cost", d: "All costs of turning raw material into finished goods, per kg or per unit." },
-      { t: "Product & SKU profitability", d: "Actual cost and contribution for each product and pack size." },
-      { t: "Cost monitoring system", d: "Simple controls and reports to keep costs visible after the audit." },
+      {
+        t: "Utility expenses",
+        d: "Power, fuel and water consumption linked to production output.",
+      },
+      {
+        t: "Conversion cost",
+        d: "All costs of turning raw material into finished goods, per kg or per unit.",
+      },
+      {
+        t: "Product & SKU profitability",
+        d: "Actual cost and contribution for each product and pack size.",
+      },
+      {
+        t: "Cost monitoring system",
+        d: "Simple controls and reports to keep costs visible after the audit.",
+      },
     ],
-    technical: ["Material balance", "Yield analysis", "Standard vs actual costing", "Conversion cost allocation", "Utility per-kg analysis", "SKU contribution analysis"],
+    technical: [
+      "Material balance",
+      "Yield analysis",
+      "Standard vs actual costing",
+      "Conversion cost allocation",
+      "Utility per-kg analysis",
+      "SKU contribution analysis",
+    ],
     approach: [
-      { t: "Understand", d: "Review products, process flow, existing cost records and business objectives." },
-      { t: "Measure", d: "Observe production and collect consumption, yield and loss data on the shop floor." },
-      { t: "Analyse", d: "Build actual cost per kg / per SKU and compare with standards and selling prices." },
+      {
+        t: "Understand",
+        d: "Review products, process flow, existing cost records and business objectives.",
+      },
+      {
+        t: "Measure",
+        d: "Observe production and collect consumption, yield and loss data on the shop floor.",
+      },
+      {
+        t: "Analyse",
+        d: "Build actual cost per kg / per SKU and compare with standards and selling prices.",
+      },
       { t: "Recommend", d: "Prioritise cost leakages and define practical corrective actions." },
       { t: "Monitor", d: "Set up indicators and reports so management can track progress." },
     ],
@@ -133,11 +184,13 @@ export const services: Service[] = [
   {
     slug: "turnkey-food-processing-projects",
     title: "Turnkey Food Processing Projects",
-    short: "Project guidance from concept to commissioning — process selection, plant layout, machinery and utilities planning.",
+    short:
+      "Project guidance from concept to commissioning — process selection, plant layout, machinery and utilities planning.",
     image: svcTurnkey.url,
     seo: {
       title: "Turnkey Food Processing Project Consulting — Er. Keval Gandhi",
-      description: "Guidance for new food processing plants: feasibility, capacity planning, process flow, plant layout, machinery selection, vendor coordination and commissioning support.",
+      description:
+        "Guidance for new food processing plants: feasibility, capacity planning, process flow, plant layout, machinery selection, vendor coordination and commissioning support.",
     },
     meaning:
       "Turnkey project support means guiding a new food manufacturing facility through its key decisions — what process to adopt, how much capacity to build, which machinery to select and how the plant should be laid out — so the project moves from idea to running production in a structured way.",
@@ -154,16 +207,41 @@ export const services: Service[] = [
     perspective:
       "I look at a new plant as a long-term cost structure, not just a construction project. Every choice — process route, machine size, layout — is evaluated for how it will affect operating cost, product quality and future expansion.",
     scope: [
-      { t: "Initial project assessment", d: "Understanding product range, target market and owner objectives." },
-      { t: "Project feasibility", d: "Technical and operational viability of the proposed facility." },
+      {
+        t: "Initial project assessment",
+        d: "Understanding product range, target market and owner objectives.",
+      },
+      {
+        t: "Project feasibility",
+        d: "Technical and operational viability of the proposed facility.",
+      },
       { t: "Capacity planning", d: "Sizing production capacity to realistic demand and growth." },
-      { t: "Process flow planning", d: "Defining each process stage from raw material to dispatch." },
-      { t: "Machinery selection guidance", d: "Specifying suitable equipment and evaluating vendor offers." },
-      { t: "Facility planning", d: "Plant layout, material flow, storage and utility requirements." },
+      {
+        t: "Process flow planning",
+        d: "Defining each process stage from raw material to dispatch.",
+      },
+      {
+        t: "Machinery selection guidance",
+        d: "Specifying suitable equipment and evaluating vendor offers.",
+      },
+      {
+        t: "Facility planning",
+        d: "Plant layout, material flow, storage and utility requirements.",
+      },
       { t: "Project coordination", d: "Coordinating vendors and timelines during execution." },
-      { t: "Installation & commissioning support", d: "Supervision and start-up support, where included in the engagement." },
+      {
+        t: "Installation & commissioning support",
+        d: "Supervision and start-up support, where included in the engagement.",
+      },
     ],
-    technical: ["Process flow diagrams", "Plant layout logic", "Capacity balancing", "Utility load planning", "Equipment specification", "Commissioning checklists"],
+    technical: [
+      "Process flow diagrams",
+      "Plant layout logic",
+      "Capacity balancing",
+      "Utility load planning",
+      "Equipment specification",
+      "Commissioning checklists",
+    ],
     approach: [
       { t: "Brief", d: "Clarify products, volumes, budget and site constraints." },
       { t: "Plan", d: "Define process route, capacity and preliminary layout." },
@@ -189,11 +267,13 @@ export const services: Service[] = [
   {
     slug: "manufacturing-process-engineering",
     title: "Manufacturing Process Engineering",
-    short: "Evaluate workflows, capacity utilisation and bottlenecks to find practical efficiency improvements.",
+    short:
+      "Evaluate workflows, capacity utilisation and bottlenecks to find practical efficiency improvements.",
     image: svcProcess.url,
     seo: {
       title: "Manufacturing Process Engineering for Food Plants — Er. Keval Gandhi",
-      description: "Evaluation of food manufacturing workflows, capacity utilisation, material movement, process losses and bottlenecks to identify practical efficiency improvements.",
+      description:
+        "Evaluation of food manufacturing workflows, capacity utilisation, material movement, process losses and bottlenecks to identify practical efficiency improvements.",
     },
     meaning:
       "Process engineering looks at how production actually flows through your plant — how material moves, how machines are utilised, where queues form and where losses occur — and redesigns that flow to work more efficiently.",
@@ -211,15 +291,28 @@ export const services: Service[] = [
       "I combine an engineer's view of machines and flow with a business view of cost. The aim is not theoretical optimisation, but practical changes your team can sustain.",
     scope: [
       { t: "Existing process evaluation", d: "Mapping each stage, method and control point." },
-      { t: "Manufacturing workflow", d: "Sequence, handovers and information flow between stages." },
-      { t: "Process optimisation", d: "Changes to method, sequence or settings to improve output." },
+      {
+        t: "Manufacturing workflow",
+        d: "Sequence, handovers and information flow between stages.",
+      },
+      {
+        t: "Process optimisation",
+        d: "Changes to method, sequence or settings to improve output.",
+      },
       { t: "Production capacity", d: "Rated versus actual capacity of each stage." },
       { t: "Material movement", d: "Distance, handling and storage between operations." },
       { t: "Process losses", d: "Where material, time and energy are lost." },
       { t: "Operational bottlenecks", d: "Identifying and relieving the constraining stage." },
       { t: "Manufacturing efficiency", d: "Indicators to track output, utilisation and losses." },
     ],
-    technical: ["Process mapping", "Capacity & line balancing", "Bottleneck analysis", "Material flow study", "Loss analysis", "Standard operating methods"],
+    technical: [
+      "Process mapping",
+      "Capacity & line balancing",
+      "Bottleneck analysis",
+      "Material flow study",
+      "Loss analysis",
+      "Standard operating methods",
+    ],
     approach: [
       { t: "Observe", d: "Study the process on the shop floor across shifts." },
       { t: "Map", d: "Document flow, capacities, losses and waiting points." },
@@ -244,11 +337,13 @@ export const services: Service[] = [
   {
     slug: "product-costing-mis",
     title: "Product Costing & Management Information Systems",
-    short: "Structured standard costing, SKU-wise cost sheets and management reports that make performance visible.",
+    short:
+      "Structured standard costing, SKU-wise cost sheets and management reports that make performance visible.",
     image: svcMis.url,
     seo: {
       title: "Product Costing & MIS for Food Manufacturers — Er. Keval Gandhi",
-      description: "Standard costing models, SKU-wise cost sheets, production reporting and management information systems that give food manufacturers clear cost and profitability visibility.",
+      description:
+        "Standard costing models, SKU-wise cost sheets, production reporting and management information systems that give food manufacturers clear cost and profitability visibility.",
     },
     meaning:
       "Product costing and MIS means building the system that tells management, on a regular basis, what each product costs and how the plant is performing — instead of discovering problems at year end.",
@@ -269,11 +364,21 @@ export const services: Service[] = [
       { t: "Packaging costing", d: "Primary, secondary and tertiary packaging cost per unit." },
       { t: "Conversion costs", d: "Labour, utilities and overheads allocated to products." },
       { t: "Production reporting", d: "Daily and monthly production, yield and loss reports." },
-      { t: "Management information systems", d: "A structured set of reports and review routines." },
+      {
+        t: "Management information systems",
+        d: "A structured set of reports and review routines.",
+      },
       { t: "Cost monitoring", d: "Standard versus actual tracking with variance review." },
       { t: "Product profitability visibility", d: "Contribution and margin by product and SKU." },
     ],
-    technical: ["Standard costing", "SKU-wise cost sheets", "Variance analysis", "Production & yield reports", "KPI design", "Spreadsheet-based MIS models"],
+    technical: [
+      "Standard costing",
+      "SKU-wise cost sheets",
+      "Variance analysis",
+      "Production & yield reports",
+      "KPI design",
+      "Spreadsheet-based MIS models",
+    ],
     approach: [
       { t: "Review", d: "Assess current costing methods, data sources and reports." },
       { t: "Design", d: "Build the costing structure and report formats." },
@@ -297,11 +402,13 @@ export const services: Service[] = [
   {
     slug: "food-business-strategy-feasibility",
     title: "Food Business Strategy & Project Feasibility",
-    short: "Manufacturing feasibility, capacity planning and project evaluation for owners and entrepreneurs.",
+    short:
+      "Manufacturing feasibility, capacity planning and project evaluation for owners and entrepreneurs.",
     image: svcStrategy.url,
     seo: {
       title: "Food Business Strategy & Project Feasibility — Er. Keval Gandhi",
-      description: "Feasibility and strategy support for food manufacturing ventures: concept assessment, capacity planning, investment considerations, production economics and project roadmaps.",
+      description:
+        "Feasibility and strategy support for food manufacturing ventures: concept assessment, capacity planning, investment considerations, production economics and project roadmaps.",
     },
     meaning:
       "This service helps business owners and entrepreneurs evaluate a food manufacturing idea or expansion before committing capital — testing whether the concept is technically, operationally and economically workable.",
@@ -317,15 +424,30 @@ export const services: Service[] = [
     perspective:
       "I bring a manufacturing lens to business decisions. Before discussing machinery or buildings, I want to understand the product, the market logic and the cost structure the business will have to live with.",
     scope: [
-      { t: "Business concept assessment", d: "Reviewing the product idea and business objectives." },
+      {
+        t: "Business concept assessment",
+        d: "Reviewing the product idea and business objectives.",
+      },
       { t: "Market & project considerations", d: "Key factors affecting the project's direction." },
-      { t: "Manufacturing capacity planning", d: "Sizing production to realistic volumes and growth." },
+      {
+        t: "Manufacturing capacity planning",
+        d: "Sizing production to realistic volumes and growth.",
+      },
       { t: "Investment considerations", d: "Major capital and operating cost heads to plan for." },
       { t: "Production economics", d: "Indicative cost per kg and contribution logic." },
-      { t: "Operational feasibility", d: "Process, manpower, utility and compliance requirements." },
+      {
+        t: "Operational feasibility",
+        d: "Process, manpower, utility and compliance requirements.",
+      },
       { t: "Project planning recommendations", d: "A phased roadmap for next steps." },
     ],
-    technical: ["Feasibility framework", "Capacity & capex planning", "Indicative costing", "Operational requirement mapping", "Project roadmap"],
+    technical: [
+      "Feasibility framework",
+      "Capacity & capex planning",
+      "Indicative costing",
+      "Operational requirement mapping",
+      "Project roadmap",
+    ],
     approach: [
       { t: "Discover", d: "Understand the concept, owner goals and constraints." },
       { t: "Evaluate", d: "Assess technical, operational and economic factors." },
@@ -351,20 +473,64 @@ export const services: Service[] = [
 export const getService = (slug: string) => services.find((s) => s.slug === slug);
 
 export const industries = [
-  { name: "Spices & Masala Manufacturing", text: "Cleaning, grinding, blending and packing of whole spices, powders and masala blends — where moisture, shrinkage and grinding losses directly affect cost.", image: indSpices.url },
-  { name: "Food Premixes & Instant Mixes", text: "Batch blending of multiple ingredients where recipe accuracy, ingredient cost and packing efficiency determine margin.", image: indPremix.url },
-  { name: "Packaged Foods & FMCG", text: "High-volume production of branded food products with many SKUs, frequent price changes and tight margins.", image: indPackaged.url },
-  { name: "Food Processing & Packaging", text: "Processing and packing facilities where line balancing, packaging material use and utilities shape conversion cost.", image: indProcessing.url },
-  { name: "Private Label & Contract Manufacturing", text: "Manufacturing for other brands, where accurate costing is essential to quote correctly and protect margin.", image: svcMis.url },
-  { name: "New Food Manufacturing Projects", text: "Entrepreneurs and existing businesses planning a new plant or expansion, from feasibility through commissioning.", image: factory.url },
+  {
+    name: "Spices & Masala Manufacturing",
+    text: "Cleaning, grinding, blending and packing of whole spices, powders and masala blends — where moisture, shrinkage and grinding losses directly affect cost.",
+    image: indSpices.url,
+  },
+  {
+    name: "Food Premixes & Instant Mixes",
+    text: "Batch blending of multiple ingredients where recipe accuracy, ingredient cost and packing efficiency determine margin.",
+    image: indPremix.url,
+  },
+  {
+    name: "Packaged Foods & FMCG",
+    text: "High-volume production of branded food products with many SKUs, frequent price changes and tight margins.",
+    image: indPackaged.url,
+  },
+  {
+    name: "Food Processing & Packaging",
+    text: "Processing and packing facilities where line balancing, packaging material use and utilities shape conversion cost.",
+    image: indProcessing.url,
+  },
+  {
+    name: "Private Label & Contract Manufacturing",
+    text: "Manufacturing for other brands, where accurate costing is essential to quote correctly and protect margin.",
+    image: svcMis.url,
+  },
+  {
+    name: "New Food Manufacturing Projects",
+    text: "Entrepreneurs and existing businesses planning a new plant or expansion, from feasibility through commissioning.",
+    image: factory.url,
+  },
 ];
 
 export const approach = [
-  { t: "Understand the Business", d: "I begin by reviewing the product portfolio, manufacturing process, production capacity and the objectives of the owners or management.", image: stepUnderstand.url },
-  { t: "Evaluate the Existing System", d: "I study costs, process flows, resource utilisation, wastage and operational controls — on the shop floor, not only from records.", image: stepEvaluate.url },
-  { t: "Identify Improvement Opportunities", d: "Findings are separated into root causes and symptoms, and improvement opportunities are prioritised by impact and practicality.", image: svcProcess.url },
-  { t: "Develop Practical Recommendations", d: "I recommend specific, measurable corrective actions sized to the plant, its people and its budget.", image: stepPlan.url },
-  { t: "Support Implementation & Monitoring", d: "Where included in the engagement, I help define cost indicators, reports and review routines so management can track progress.", image: svcMis.url },
+  {
+    t: "Understand the Business",
+    d: "I begin by reviewing the product portfolio, manufacturing process, production capacity and the objectives of the owners or management.",
+    image: stepUnderstand.url,
+  },
+  {
+    t: "Evaluate the Existing System",
+    d: "I study costs, process flows, resource utilisation, wastage and operational controls — on the shop floor, not only from records.",
+    image: stepEvaluate.url,
+  },
+  {
+    t: "Identify Improvement Opportunities",
+    d: "Findings are separated into root causes and symptoms, and improvement opportunities are prioritised by impact and practicality.",
+    image: svcProcess.url,
+  },
+  {
+    t: "Develop Practical Recommendations",
+    d: "I recommend specific, measurable corrective actions sized to the plant, its people and its budget.",
+    image: stepPlan.url,
+  },
+  {
+    t: "Support Implementation & Monitoring",
+    d: "Where included in the engagement, I help define cost indicators, reports and review routines so management can track progress.",
+    image: svcMis.url,
+  },
 ];
 
 export const challenges = [

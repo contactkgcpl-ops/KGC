@@ -73,7 +73,7 @@ function Home() {
             </div>
           </div>
           <figure className="home-hero-portrait home-hero-portrait-entrance mx-auto w-full md:ml-auto md:mr-0">
-            <div className="home-hero-photo relative aspect-[853/1280]">
+            <div className="relative aspect-[853/1280]">
               <img
                 src={img.heroPortrait}
                 alt="Black-and-white professional portrait of Er. Keval Gandhi, food industry consultant"

@@ -36,4 +36,4 @@ use the editor.
 - Shared layout and motion tokens live in src/styles.css; reuse section-space, hero-space and portrait utilities to keep page rhythm consistent.
 - Reuse ExpertisePanel for editorial profile layouts; it reads existing service data rather than introducing unverified credentials.
 - Entrance motion uses CSS and IntersectionObserver, with reduced-motion support and no animation dependency, to keep mobile rendering lightweight.
-- Keep the homepage editorial portrait separate from the profile portrait in the shared image data; scope its edge blending and motion to homepage-only utilities so other pages stay unchanged.
+- Keep the homepage portrait separate from the profile portrait in the shared image data. The homepage portrait is a transparent-background cutout that sits directly on the navy hero, with only a bottom fade mask; keep that mask and the entrance motion in homepage-only utilities so other pages stay unchanged.

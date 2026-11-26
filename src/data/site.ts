@@ -550,3 +550,80 @@ export const spiceSigmaSteps = [
   { n: "03", t: "Precision Costing", d: "True batch cost and food safety audit." },
   { n: "04", t: "Profit Roadmap", d: "Savings plan and monthly shop-floor KPIs." },
 ];
+
+export type BusinessVertical = {
+  n: string;
+  title: string;
+  brand: string;
+  description: string;
+  highlights: string[];
+  image: string;
+  cta: string;
+  url?: string;
+};
+
+export const verticals: BusinessVertical[] = [
+  {
+    n: "01",
+    title: "Turnkey Projects",
+    brand: "Salvin Industries",
+    description:
+      "End-to-end industrial project development, from initial planning and plant design to machinery integration, installation and commissioning. Focused on engineering-led turnkey solutions for industrial and manufacturing requirements.",
+    highlights: [
+      "Plant Design & Engineering",
+      "Machinery & Equipment",
+      "Processing & Packaging Solutions",
+      "Turnkey Project Execution",
+    ],
+    image: factory.url,
+    cta: "Explore Salvin Industries",
+    url: "https://www.salvinindia.com/",
+  },
+  {
+    n: "02",
+    title: "Food Industry Supply Chain",
+    brand: "Hike F&B",
+    description:
+      "A specialised food and beverage supply chain ecosystem focused on connecting sourcing, procurement, warehousing, logistics, distribution and product placement to help businesses strengthen their journey from production to market.",
+    highlights: [
+      "Supply Chain Optimisation",
+      "Sourcing & Procurement",
+      "Logistics & Distribution",
+      "Warehouse Management",
+    ],
+    image: stepPlan.url,
+    cta: "Explore Hike F&B",
+    url: "https://www.hikefnb.com/",
+  },
+  {
+    n: "03",
+    title: "Audit & Framework",
+    brand: "Audit & Framework",
+    description:
+      "Focused on structured industrial assessment, operational audits, performance evaluation and systematic frameworks designed to identify improvement opportunities and strengthen manufacturing performance.",
+    highlights: [
+      "Industrial Audits",
+      "Operational Assessment",
+      "Performance Evaluation",
+      "Cost & Process Frameworks",
+    ],
+    image: stepEvaluate.url,
+    cta: "Website Coming Soon",
+  },
+  {
+    n: "04",
+    title: "Institute & Academic",
+    brand: "KGCPL",
+    description:
+      "An academic and knowledge-oriented vertical focused on professional learning, knowledge development and the sharing of industry-related expertise.",
+    highlights: [
+      "Industry Knowledge",
+      "Academic Initiatives",
+      "Professional Learning",
+      "Knowledge Development",
+    ],
+    image: stepUnderstand.url,
+    cta: "Explore KGCPL",
+    url: "https://kgcpl.com/index",
+  },
+];

@@ -11,7 +11,9 @@ import {
   spiceSigmaSteps,
   tagline,
   contact,
+  verticals,
 } from "@/data/site";
+import { BusinessVerticalCard } from "@/components/site/BusinessVerticalCard";
 import { ExpertisePanel } from "@/components/site/ExpertisePanel";
 import { CTASection, Reveal, SectionHeading } from "@/components/site/primitives";
 
@@ -84,6 +86,26 @@ function Home() {
               />
             </div>
           </figure>
+        </div>
+      </section>
+
+      {/* VERTICALS */}
+      <section className="bg-muted section-space">
+        <div className="container-x">
+          <Reveal>
+            <SectionHeading
+              eyebrow="Professional ecosystem"
+              title="Four Verticals. One Connected Vision."
+              text="Beyond individual consulting engagements, Keval Gandhi's professional ecosystem extends across four distinct business and knowledge verticals, connecting industrial project execution, food supply chain development, audit frameworks and academic initiatives."
+            />
+          </Reveal>
+          <div className="mt-14 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+            {verticals.map((v, i) => (
+              <Reveal key={v.n} delay={i * 100} className="h-full">
+                <BusinessVerticalCard v={v} />
+              </Reveal>
+            ))}
+          </div>
         </div>
       </section>
 
